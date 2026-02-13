@@ -1,0 +1,28 @@
+# TensorFlow Serving REST API Inference Configuration
+# ---------------------------------------------------
+# Modify these values to match your TensorFlow Serving deployment.
+
+server:
+  # Base URL for the TensorFlow Serving REST API
+  host: "localhost"
+  port: 8501
+  # Request timeout in seconds
+  timeout: 10.0
+
+model:
+  # Name of the model as configured in TensorFlow Serving
+  name: "half_plus_three"
+  # Optional: specific version number (null = latest)
+  version: null
+  # Optional: version label (e.g., "stable", "canary"; null = not used)
+  label: null
+  # Signature name (null = default serving signature)
+  signature_name: null
+
+inference:
+  # Request format: "row" (instances) or "columnar" (inputs)
+  format: "row"
+  # Number of warmup requests before benchmarking
+  warmup_requests: 3
+  # Number of benchmark requests for latency measurement
+  benchmark_requests: 10
